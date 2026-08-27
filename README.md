@@ -37,3 +37,59 @@ Luxon performs all date work. The current streak ends today when possible, other
 ## Design notes
 
 The frontend renders API-provided statistics and never calculates streaks. Backend controllers own HTTP concerns, schemas validate input, models enforce persistence constraints, and reusable local-date utilities isolate the timezone-sensitive logic. The included Jest tests cover Kolkata and DST calendar behavior, current/longest streak cases, backfill effects, and date rejection helpers. Integration authentication/ownership testing can be added with `mongodb-memory-server` for CI environments.
+---
+
+# Implementation Walkthrough
+
+## Overview
+
+This is a full-stack Habit Tracker application built using React, Node.js, Express, and MongoDB.
+
+The main goal of the project is to allow users to create habits, check in once per day, backfill previous dates, and track their current and longest streaks.
+
+The most important implementation requirement is that streaks are calculated based on the user's **local calendar day**, not based on elapsed hours.
+
+---
+
+## Application Architecture
+
+### Frontend
+
+The frontend is built using React and includes:
+
+- User registration and login
+- Protected routes
+- Habit creation and editing
+- Daily check-ins
+- Backfilling previous dates
+- Habit history
+- Current streak display
+- Longest streak display
+- Error handling
+
+### Backend
+
+The backend is built using Node.js and Express.
+
+It handles:
+
+- Authentication using JWT
+- Habit CRUD operations
+- Habit ownership validation
+- Check-in validation
+- Duplicate prevention
+- Timezone-aware local day handling
+- Server-side streak calculation
+
+MongoDB is used to store users, habits, and check-ins.
+
+---
+
+# Local-Day Logic
+
+The most important logic in this application is handling check-ins based on the user's local calendar day.
+
+The local-day logic is isolated in:
+
+```text
+server/src/utils/localDate.js
